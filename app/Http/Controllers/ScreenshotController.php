@@ -10,6 +10,8 @@ class ScreenshotController extends Controller
 {
     public function index(TestResult $result)
     {
+        $this->authorize('view', $result->testRun->testSuite);
+
         return response()->json(
             $result->screenshots->map(fn ($s) => [
                 'id'          => $s->id,
@@ -23,6 +25,8 @@ class ScreenshotController extends Controller
 
     public function show(Screenshot $screenshot)
     {
+        $this->authorize('view', $screenshot->testResult->testRun->testSuite);
+
         if (! Storage::disk('screenshots')->exists($screenshot->path)) {
             abort(404);
         }
